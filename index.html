@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<!-- Design: twilight editorial layout; dynamic client connected to https://rifaldi.my.id/api/releases/selamusic/latest -->
+<!-- Design: twilight editorial layout; dynamic client connected to https://www.rifaldi.my.id/api/releases/selamusic/latest -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -258,7 +258,7 @@
 </footer>
 <script>
 (function () {
-  var API_ORIGIN = "https://rifaldi.my.id";
+  var API_ORIGIN = "https://www.rifaldi.my.id";
   var API_URL = API_ORIGIN + "/api/releases/selamusic/latest";
   var CACHE_KEY = "sela-release-v1";
 
@@ -606,7 +606,7 @@
     if (cached) applyRelease(JSON.parse(cached));
   } catch (e) {}
 
-  fetch(API_URL, { cache: "no-cache" })
+  fetch(API_URL)
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (rel) {
       if (!rel || !rel.version) return;
